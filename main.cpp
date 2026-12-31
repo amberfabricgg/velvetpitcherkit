@@ -1,0 +1,19 @@
+#include "mellow_orbit.hh"
+
+extern "C" int gentle_harbor();
+extern "C" void frost_summit();
+extern "C" void clever_marble();
+
+static void run_ops() {
+    compute_hofstadter_conway();
+    count_factorial_prime_power();
+    compute_frequency_distribution();
+    compute_longest_plateau();
+}
+
+int main() {
+    run_ops();
+    frost_summit();
+    clever_marble();
+    return gentle_harbor();
+}
