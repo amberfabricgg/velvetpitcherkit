@@ -9,6 +9,8 @@ static void run_ops() {
     count_factorial_prime_power();
     compute_frequency_distribution();
     compute_longest_plateau();
+    traverse_diagonals_alternating();
+    decode_base64_text();
 }
 
 int main() {

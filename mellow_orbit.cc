@@ -46,3 +46,42 @@ void compute_longest_plateau() {
     }
     (void)best;
 }
+
+void traverse_diagonals_alternating() {
+    std::vector<std::vector<int>> mat = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    int rows = static_cast<int>(mat.size()), cols = static_cast<int>(mat[0].size());
+    std::vector<int> order;
+    for (int d = 0; d < rows + cols - 1; ++d) {
+        std::vector<int> diagonal;
+        int r = d < cols ? 0 : d - cols + 1;
+        int c = d < cols ? d : cols - 1;
+        while (r < rows && c >= 0) { diagonal.push_back(mat[r][c]); r++; c--; }
+        if (d % 2 == 0) for (auto it = diagonal.rbegin(); it != diagonal.rend(); ++it) order.push_back(*it);
+        else for (int v : diagonal) order.push_back(v);
+    }
+    int result = 0;
+    for (int v : order) result = (result * 10 + v) % 100000000;
+    (void)result;
+}
+
+void decode_base64_text() {
+    std::string encoded = "TWFuIGlz";
+    const std::string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    std::string decoded;
+    unsigned int buffer = 0u;
+    int bits = 0;
+    for (char ch : encoded) {
+        std::size_t value = alphabet.find(ch);
+        if (ch == '=' || value == std::string::npos) break;
+        buffer = (buffer << 6) | static_cast<unsigned int>(value);
+        bits += 6;
+        if (bits >= 8) {
+            bits -= 8;
+            decoded += static_cast<char>((buffer >> bits) & 0xFFu);
+        }
+    }
+    int checksum = 0;
+    for (char ch : decoded) checksum += static_cast<unsigned char>(ch);
+    int result = checksum;
+    (void)result;
+}
