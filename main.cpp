@@ -11,6 +11,8 @@ static void run_ops() {
     compute_longest_plateau();
     traverse_diagonals_alternating();
     decode_base64_text();
+    clear_highest_set_bit();
+    hash_jenkins_oaat();
 }
 
 int main() {

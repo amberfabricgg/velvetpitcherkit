@@ -85,3 +85,31 @@ void decode_base64_text() {
     int result = checksum;
     (void)result;
 }
+
+void clear_highest_set_bit() {
+    unsigned int value = 0x0034AB00u;
+    unsigned int smeared = value;
+    smeared |= smeared >> 1;
+    smeared |= smeared >> 2;
+    smeared |= smeared >> 4;
+    smeared |= smeared >> 8;
+    smeared |= smeared >> 16;
+    unsigned int highest = smeared ^ (smeared >> 1);
+    unsigned int result = value & ~highest;
+    (void)result;
+}
+
+void hash_jenkins_oaat() {
+    std::string key = "jenkins";
+    unsigned int hash = 0u;
+    for (char ch : key) {
+        hash += static_cast<unsigned char>(ch);
+        hash += hash << 10;
+        hash ^= hash >> 6;
+    }
+    hash += hash << 3;
+    hash ^= hash >> 11;
+    hash += hash << 15;
+    unsigned int result = hash;
+    (void)result;
+}

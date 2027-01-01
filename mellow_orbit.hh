@@ -10,5 +10,7 @@ void compute_frequency_distribution();
 void compute_longest_plateau();
 void traverse_diagonals_alternating();
 void decode_base64_text();
+void clear_highest_set_bit();
+void hash_jenkins_oaat();
 
 #endif
