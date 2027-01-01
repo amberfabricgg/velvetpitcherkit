@@ -12,5 +12,7 @@ void traverse_diagonals_alternating();
 void decode_base64_text();
 void clear_highest_set_bit();
 void hash_jenkins_oaat();
+void rotate_matrix_clockwise_ninety();
+void compute_cosine_similarity();
 
 #endif

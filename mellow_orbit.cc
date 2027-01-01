@@ -113,3 +113,30 @@ void hash_jenkins_oaat() {
     unsigned int result = hash;
     (void)result;
 }
+
+void rotate_matrix_clockwise_ninety() {
+    std::vector<std::vector<int>> m = {{5, 1, 9, 11}, {2, 4, 8, 10}, {13, 3, 6, 7}, {15, 14, 12, 16}};
+    std::size_t n = m.size();
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = i + 1; j < n; ++j) std::swap(m[i][j], m[j][i]);
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t l = 0, r = n - 1; l < r; ++l, --r) std::swap(m[i][l], m[i][r]);
+    int result = m[0][0] * 1000 + m[0][n - 1] * 100 + m[n - 1][0] * 10 + m[n - 1][n - 1];
+    (void)result;
+}
+
+void compute_cosine_similarity() {
+    std::vector<double> a = {1.0, 2.0, 3.0, 4.0};
+    std::vector<double> b = {2.0, 0.5, 3.5, 1.0};
+    double dot = 0.0, na = 0.0, nb = 0.0;
+    for (std::size_t i = 0; i < a.size(); ++i) {
+        dot += a[i] * b[i];
+        na += a[i] * a[i];
+        nb += b[i] * b[i];
+    }
+    double product = na * nb;
+    double root = product;
+    for (int i = 0; i < 40 && root > 0.0; ++i) root = 0.5 * (root + product / root);
+    double cosine = root > 0.0 ? dot / root : 0.0;
+    (void)cosine;
+}

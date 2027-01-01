@@ -13,6 +13,8 @@ static void run_ops() {
     decode_base64_text();
     clear_highest_set_bit();
     hash_jenkins_oaat();
+    rotate_matrix_clockwise_ninety();
+    compute_cosine_similarity();
 }
 
 int main() {
