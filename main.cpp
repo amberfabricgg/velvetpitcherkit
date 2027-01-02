@@ -15,6 +15,8 @@ static void run_ops() {
     hash_jenkins_oaat();
     rotate_matrix_clockwise_ninety();
     compute_cosine_similarity();
+    pack_bcd_digits();
+    count_inversions_bruteforce();
 }
 
 int main() {

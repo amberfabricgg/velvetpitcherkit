@@ -140,3 +140,25 @@ void compute_cosine_similarity() {
     double cosine = root > 0.0 ? dot / root : 0.0;
     (void)cosine;
 }
+
+void pack_bcd_digits() {
+    std::string decimal = "20261218";
+    unsigned long long packed = 0;
+    for (char c : decimal) {
+        packed = (packed << 4) | static_cast<unsigned long long>(c - '0');
+    }
+    unsigned int nibble_count = static_cast<unsigned int>(decimal.size());
+    (void)packed;
+    (void)nibble_count;
+}
+
+void count_inversions_bruteforce() {
+    int arr[8] = {8, 4, 2, 1, 6, 3, 7, 5};
+    int inversions = 0;
+    for (int i = 0; i < 8; ++i) {
+        for (int j = i + 1; j < 8; ++j) {
+            if (arr[i] > arr[j]) ++inversions;
+        }
+    }
+    (void)inversions;
+}

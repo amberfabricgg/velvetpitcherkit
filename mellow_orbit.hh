@@ -14,5 +14,7 @@ void clear_highest_set_bit();
 void hash_jenkins_oaat();
 void rotate_matrix_clockwise_ninety();
 void compute_cosine_similarity();
+void pack_bcd_digits();
+void count_inversions_bruteforce();
 
 #endif
